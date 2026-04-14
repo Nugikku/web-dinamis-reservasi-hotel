@@ -1,0 +1,443 @@
+/* File: style.css (Versi Bersih) */
+
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../image/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    margin-bottom: 60px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.text-orange {
+    color: #f97316;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #d1d5db;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero-content .btn-primary,
+.btn-primary {
+    margin-top: 30px;
+    padding: 12px 28px;
+    background: linear-gradient(90deg, #ff7a2b, #f97316);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(249,115,22,0.18);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 30px #333;
+    opacity: 0.98;
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.99);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08) inset;
+}
+
+.btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(249,115,22,0.12), 0 8px 20px rgba(249,115,22,0.18);
+}
+
+.btn-primary[disabled],
+.btn-primary.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+STYLE BAGIAN KAMAR (ROOM SECTION)
+========================================= */
+
+.kamar-section {
+    width: 100%;
+    padding-bottom: 80px;
+}
+
+/* 1. Header Bagian Kamar (Banner Hitam) */
+.kamar-header {
+    /* Gunakan background image banner yang agak gelap, atau warna solid jika tidak ada gambar */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../image/homepg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: -40px; /* Agar konten di bawahnya agak naik menumpuk header */
+}
+
+.kamar-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.kamar-header p {
+    font-size: 1rem;
+    color: #e5e5e5;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 2. Main Container (Pembungkus Grid) */
+.main-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2; /* Agar berada di atas layer background header */
+}
+
+/* 3. Info Bar (Kotak Putih Panjang) */
+.info-bar {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* 4. Grid System Kamar */
+.room-grid {
+    display: grid;
+    /* Membuat grid responsif: minimal lebar 320px per kartu */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* 5. Styling Kartu (Card) */
+.room-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* Gambar Kamar */
+.room-img-box {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.room-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.room-card:hover .room-img {
+    transform: scale(1.05);
+}
+
+/* Label Harga Mengambang (Orange) */
+.price-tag-float {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    background-color: #f97316;
+    color: white;
+    padding: 8px 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+/* Konten Dalam Kartu */
+.room-content {
+    padding: 25px;
+    flex: 1; /* Agar tinggi kartu seragam */
+    display: flex;
+    flex-direction: column;
+}
+
+.room-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f97316;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.room-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Fasilitas Icon */
+.facilities {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: #777;
+    font-size: 0.85rem;
+}
+
+.fac-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Footer Kartu (Harga & Tombol) */
+.room-footer {
+    margin-top: auto; /* Mendorong footer ke paling bawah */
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-main {
+    display: block;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.price-per {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.btn-detail {
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-detail:hover {
+    background-color: #f97316;
+}
+
+
+/* =========================================
+STYLE BAGIAN TENTANG KAMI (ABOUT)
+========================================= */
+
+.about-section {
+    padding: 100px 0;
+    margin-top: -55px; /* Mengangkat section mendekati header */
+}
+
+.about-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 50px; /* Jarak antara gambar dan text */
+}
+
+/* --- 1. Sisi Kiri (Kolase Gambar) --- */
+.about-images {
+    flex: 1; /* Mengambil 50% lebar */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.img-row-top {
+    display: flex;
+    gap: 15px;
+}
+
+.img-small {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.img-large {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Efek hover pada gambar agar lebih interaktif */
+.about-images img:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s;
+}
+
+/* --- 2. Sisi Kanan (Text & Features) --- */
+.about-text {
+    flex: 1; /* Mengambil 50% lebar */
+}
+
+.sub-title {
+    color: #f97316; /* Orange */
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #222;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.desc {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 22px;
+}
+
+/* Grid 4 Fitur Icon */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Kolom */
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+/* Kotak Icon Orange Muda */
+.icon-box {
+    background-color: #fff7ed; /* Orange sangat muda */
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    height: 50px;
+}
+
+.feature-info h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.feature-info p {
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.4;
+}
+
+/* Tombol Hitam */
+.btn-about {
+    display: inline-block;
+    background-color: #222;
+    color: white;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-about:hover {
+    background-color: #f97316;
+}
+
+/* Responsif Mobile (Stack ke bawah jika layar kecil) */
+@media (max-width: 900px) {
+    .about-wrapper {
+        flex-direction: column;
+    }
+    
+    .about-images, .about-text {
+        width: 100%;
+    }
+
+    .about-text h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsif Umum */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .booking-box { flex-direction: column; align-items: stretch; }
+    .btn-cari { width: 100%; }
+}
+

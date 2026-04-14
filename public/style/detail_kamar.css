@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: white;
+}
+
+.fasilitas-header {
+    /* Hapus background-color lama */
+    /* background-color: #525b68; */
+
+    /* Ganti dengan Gambar + Overlay Gelap */
+    /* '../image/' artinya keluar dari folder style lalu masuk ke folder image */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../image/bg.jpg');
+    
+    background-size: cover;       /* Agar gambar memenuhi seluruh area header */
+    background-position: center;  /* Agar fokus gambar di tengah */
+    background-repeat: no-repeat; /* Agar gambar tidak berulang */
+    
+    color: white;
+    text-align: center;
+    padding: 0px 20px 75px 20px; /* Saya tambah sedikit paddingnya agar gambar terlihat lebih luas */
+}
+
+.detail-section {
+    padding: 120px 20px 60px 20px; /* Padding atas untuk kompensasi Navbar Fixed */
+    display: flex;
+    justify-content: center;
+    margin-top: -80px; /* Mengangkat section mendekati header */
+}
+
+.detail-container {
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start; /* Penting agar widget kanan tidak ketarik ke bawah */
+}
+
+/* --- BAGIAN KIRI: KONTEN KAMAR --- */
+.room-content {
+    flex: 2; /* Mengambil 2 bagian lebar (sekitar 66%) */
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.image-frame {
+    width: 100%;
+    height: 450px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.image-frame:hover .main-img {
+    transform: scale(1.05); /* Efek zoom sedikit saat hover */
+}
+
+.room-title {
+    font-size: 2.2rem;
+    color: #333;
+    font-weight: 800;
+}
+
+/* Grid Fasilitas */
+
+.divider {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 30px 0;
+}
+
+.info-text h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.desc {
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.rules-list {
+    padding-left: 20px;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* --- BAGIAN KANAN: SIDEBAR FORM --- */
+.booking-sidebar {
+    flex: 1; /* Mengambil 1 bagian lebar (sekitar 33%) */
+    position: sticky;
+    top: 110px; /* Jarak stick saat di-scroll */
+}
+
+.booking-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08); /* Shadow lebih menonjol */
+    border: 1px solid #f1f1f1;
+}
+
+.booking-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.price-tag {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #f97316; /* Orange */
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.unit {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #999;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.1);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+
+/* Ringkasan Biaya */
+.cost-summary {
+    background-color: #fafafa;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 25px 0;
+    border: 1px solid #eee;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.summary-row.total {
+    margin-bottom: 0;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    color: #333;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.btn-booking-now {
+    width: 100%;
+    background-color: #f97316;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-booking-now:hover {
+    background-color: #ea580c;
+    transform: translateY(-2px);
+}
+
+/* Responsif Tablet/HP */
+@media (max-width: 900px) {
+    .detail-container {
+        flex-direction: column;
+    }
+    .booking-sidebar {
+        width: 100%;
+        position: static; /* Hilangkan efek sticky di mobile */
+    }
+    .image-frame {
+        height: 300px;
+    }
+}

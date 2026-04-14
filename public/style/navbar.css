@@ -1,0 +1,265 @@
+/* File: style/navbar.css */
+
+/* 1. Navbar Container (Sticky & Gradient Overlay) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+    
+    /* Gradient: Hitam transparan di atas -> Bening di bawah */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    
+    /* Transisi halus */
+    transition: background 0.3s ease, padding 0.3s ease;
+}
+
+/* Navbar saat di-scroll (Hitam Solid) */
+.navbar-scrolled {
+    background: #000000;
+    padding: 15px 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: white;
+    gap: 10px;
+}
+
+.logo svg {
+    stroke: #f97316;
+}
+
+/* =========================================
+STYLE MENU LINKS (DENGAN ANIMASI HOVER)
+========================================= */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e5e5e5;
+    font-weight: 500;
+    position: relative; /* agar garis menempel pada teks ini */
+    padding-bottom: 5px; /* Jarak antara teks dan garis */
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #f97316;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px; /* Ketebalan garis */
+    bottom: 0;
+    left: 0;
+    background-color: #f97316; /* Warna garis */
+    transition: width 0.3s ease-in-out; /* Animasi memanjang */
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+AUTH BUTTONS
+========================================= */
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-masuk {
+    text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid white;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-masuk:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.btn-daftar {
+    text-decoration: none;
+    padding: 8px 20px;
+    background-color: #f97316;
+    border: 1px solid #f97316;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-daftar:hover {
+    background-color: #ea580c;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px;
+    }
+    .navbar-scrolled {
+        padding: 15px 20px;
+    }
+    .nav-links {
+        display: none;
+    }
+}
+
+
+
+/* --- STYLE USER PROFILE DI NAVBAR --- */
+
+.user-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Jarak antara nama dan tombol logout */
+}
+
+/* Link Pembungkus Foto & Nama */
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+    padding: 5px 10px;
+    border-radius: 30px;
+}
+
+.profile-link:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Efek background transparan saat hover */
+}
+
+/* Gambar Profil Bulat */
+.profile-img {
+    width: 35px;       /* Ukuran lebar gambar */
+    height: 35px;      /* Ukuran tinggi gambar */
+    border-radius: 50%;/* Membuat lingkaran */
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    border: 2px solid #f97316; /* List warna orange */
+    background-color: #fff;
+}
+
+/* Teks Username */
+.profile-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: capitalize; /* Huruf depan otomatis besar */
+}
+
+/* Tombol Logout (Icon) */
+.btn-logout-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: #ff4d4d; /* Warna merah soft */
+    background: rgba(255, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.btn-logout-icon:hover {
+    background: #ff4d4d;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* RESPONSIVE: Di Layar HP, Sembunyikan Nama, Tampilkan Foto Saja */
+@media (max-width: 768px) {
+    .profile-name {
+        display: none;
+    }
+}
+
+/* --- STYLE USER PROFILE DI NAVBAR --- */
+
+.user-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Jarak antara nama dan tombol logout */
+}
+
+/* Link Pembungkus Foto & Nama */
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+    padding: 5px 10px;
+    border-radius: 30px;
+}
+
+.profile-link:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Efek background transparan saat hover */
+}
+
+/* Gambar Profil Bulat */
+.profile-img {
+    width: 35px;       /* Ukuran lebar gambar */
+    height: 35px;      /* Ukuran tinggi gambar */
+    border-radius: 50%;/* Membuat lingkaran */
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    border: 2px solid #f97316; /* List warna orange */
+    background-color: #fff;
+}
+
+/* Teks Username */
+.profile-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: capitalize; /* Huruf depan otomatis besar */
+}
+
+/* Tombol Logout (Icon) */
+.btn-logout-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: #ff4d4d; /* Warna merah soft */
+    background: rgba(255, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.btn-logout-icon:hover {
+    background: #ff4d4d;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* RESPONSIVE: Di Layar HP, Sembunyikan Nama, Tampilkan Foto Saja */
+@media (max-width: 768px) {
+    .profile-name {
+        display: none;
+    }
+}

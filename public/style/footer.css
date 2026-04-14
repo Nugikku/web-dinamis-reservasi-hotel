@@ -1,0 +1,184 @@
+/* File: style/footer.css */
+
+.site-footer {
+    background-color: #111111;
+    color: #e5e5e5;
+    padding-top: 60px;
+    font-family: 'Segoe UI', sans-serif;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    /* UPDATE DI SINI: Membagi layout menjadi 3 kolom sama besar */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 40px;
+}
+
+/* --- BRAND --- */
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 25px;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background-color: #f97316; /* Orange Line */
+}
+
+.footer-desc {
+    line-height: 1.6;
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    max-width: 300px; /* Batasi lebar teks agar rapi */
+}
+
+/* --- LIST KONTAK (Dibuat Sejajar Rapih) --- */
+.contact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start; /* Sejajarkan icon dengan baris pertama teks */
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.contact-list svg {
+    flex-shrink: 0;
+    margin-top: 2px; /* Geser icon sedikit ke bawah agar pas dengan teks */
+}
+
+.contact-list li:hover a {
+    color: #f97316;
+
+}
+
+/* --- SOSIAL MEDIA --- */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    background-color: #f97316;
+    transform: translateY(-3px);
+}
+
+/* --- COPYRIGHT BAR --- */
+.footer-bottom {
+    background-color: #000000;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    border-top: 1px solid #222;
+}
+
+.footer-bottom p {
+    font-size: 0.9rem;
+    color: #777;
+    margin: 0;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center; /* Membuat Ikon dan Teks sejajar vertikal (tengah) */
+    gap: 15px;           /* Jarak antara ikon dan teks */
+    margin-bottom: 20px;
+    color: #a0a0a0;
+    font-size: 0.95rem;
+}
+
+/* Style untuk Pembungkus Ikon (Lingkaran) */
+.circle-icon-inline {
+    flex-shrink: 0;      /* Agar lingkaran tidak gepeng jika teks panjang */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;         /* Ukuran lingkaran */
+    height: 40px;
+    border-radius: 50%;  /* Membuat bulat */
+    background-color: rgba(255,255,255,0.1); /* Background transparan */
+    color: #e5e5e5;
+    transition: 0.3s ease;
+}
+
+/* Efek Hover: Saat mouse diarahkan ke baris teks/ikon */
+.contact-list li:hover .circle-icon-inline {
+    background-color: #f97316; /* Berubah jadi Orange */
+    color: white;
+    transform: scale(1.1);     /* Sedikit membesar */
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.3);
+}
+
+.contact-list li:hover span {
+    color: white; /* Teks jadi putih terang saat dihover */
+}
+
+/* Responsif Mobile (Tetap 1 kolom) */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-desc, .contact-list li {
+        margin: 0 auto; /* Tengah-kan konten */
+        justify-content: center; /* Tengah-kan list kontak */
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+}
