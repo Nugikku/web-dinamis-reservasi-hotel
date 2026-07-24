@@ -1,72 +1,386 @@
-<<<<<<< HEAD
-# CodeIgniter 4 Application Starter
+<div align="center">
 
-## What is CodeIgniter?
+# 🏨 ReserHotel
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+### Sistem Reservasi Hotel Berbasis Web
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+[![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4.x-EF4223?style=for-the-badge&logo=codeigniter&logoColor=white)](https://codeigniter.com)
+[![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+🌐 **Live Demo:** [reservasihotel-nugroho.infinityfreeapp.com](https://reservasihotel-nugroho.infinityfreeapp.com/)
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+</div>
 
-## Installation & updates
+---
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## 📋 Daftar Isi
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+- [Tentang Proyek](#-tentang-proyek)
+- [Fitur](#-fitur)
+- [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
+- [Struktur Proyek](#-struktur-proyek)
+- [Persyaratan Sistem](#-persyaratan-sistem)
+- [Instalasi & Konfigurasi](#-instalasi--konfigurasi)
+- [Penggunaan](#-penggunaan)
+- [Lisensi](#-lisensi)
 
-## Setup
+---
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## 🏨 Tentang Proyek
 
-## Important Change with index.php
+**ReserHotel** adalah aplikasi web dinamis untuk sistem manajemen dan reservasi hotel yang dibangun menggunakan framework **CodeIgniter 4**. Aplikasi ini memungkinkan tamu hotel untuk melihat ketersediaan kamar, melakukan reservasi secara online, dan mengelola pemesanan mereka — sementara admin dapat mengelola seluruh operasional hotel dari satu dasbor terpusat.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+---
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## ✨ Fitur
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### 👤 Fitur Pengguna (Tamu)
+- 🔐 Registrasi & Login akun
+- 🛏️ Melihat daftar & detail kamar yang tersedia
+- 📅 Melakukan reservasi kamar secara online
+- 💳 Proses pembayaran reservasi
+- 🧾 Cetak invoice/bukti pembayaran (PDF)
+- 📊 Dasbor pengguna — riwayat reservasi
 
-## Repository Management
+### 🛠️ Fitur Admin
+- 📈 Dasbor admin dengan ringkasan data
+- 🛏️ Manajemen data kamar (CRUD)
+- 📋 Manajemen reservasi tamu
+- 👥 Manajemen pengguna/akun tamu
+- 📄 Laporan reservasi
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### 🌐 Fitur Umum
+- 🏠 Halaman beranda yang informatif
+- 🏊 Halaman informasi fasilitas hotel
+- 📞 Halaman kontak
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+---
 
-## Server Requirements
+## 🛠️ Teknologi yang Digunakan
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+| Teknologi | Keterangan |
+|-----------|-----------|
+| **PHP 8.1+** | Bahasa pemrograman server-side |
+| **CodeIgniter 4** | Framework PHP MVC |
+| **MySQL** | Database management system |
+| **HTML5 / CSS3** | Struktur & tampilan halaman |
+| **JavaScript** | Interaktivitas halaman |
+| **Composer** | Dependency manager PHP |
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+---
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+## 📁 Struktur Proyek
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+```
+reserhotel/
+├── app/
+│   ├── Config/          # Konfigurasi aplikasi
+│   ├── Controllers/     # Logika kontrol (Admin, Auth, Kamar, dll.)
+│   ├── Models/          # Model database (Kamar, Reservasi, User, dll.)
+│   ├── Views/           # Tampilan halaman (UI)
+│   │   ├── admin/       # View khusus admin
+│   │   └── ...
+│   ├── Filters/         # Middleware autentikasi
+│   └── Helpers/         # Fungsi pembantu
+├── public/              # Entry point & asset publik
+├── writable/            # Cache, log, session (auto-generated)
+├── .env.example         # Contoh konfigurasi environment
+├── composer.json        # Dependensi PHP
+└── README.md
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
-=======
-# web-dinamis-reservasi-hotel
->>>>>>> 73b418784231bfbeec44fac6cb0328b4b17ca099
+---
+
+## ⚙️ Persyaratan Sistem
+
+- **PHP** versi `8.1` atau lebih tinggi
+- **MySQL** versi `5.7` atau lebih tinggi
+- **Composer**
+- Ekstensi PHP yang harus aktif:
+  - `intl`
+  - `mbstring`
+  - `mysqlnd`
+  - `json`
+
+---
+
+## 🚀 Instalasi & Konfigurasi
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/Nugikku/web-dinamis-reservasi-hotel.git
+cd web-dinamis-reservasi-hotel
+```
+
+### 2. Install Dependensi
+
+```bash
+composer install
+```
+
+### 3. Konfigurasi Environment
+
+```bash
+# Salin file contoh konfigurasi
+cp .env.example .env
+```
+
+Lalu edit file `.env` sesuai konfigurasi lokal Anda:
+
+```env
+CI_ENVIRONMENT = development
+
+app.baseURL = 'http://localhost/reserhotel/public/'
+
+database.default.hostname = localhost
+database.default.database = db_reserhotel
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+```
+
+### 4. Import Database
+
+Import file SQL ke database MySQL Anda:
+
+```bash
+mysql -u root -p db_reserhotel < database/db_reserhotel.sql
+```
+
+Atau melalui phpMyAdmin:
+1. Buat database baru bernama `db_reserhotel`
+2. Import file `database/db_reserhotel.sql`
+
+### 5. Jalankan Aplikasi
+
+```bash
+php spark serve
+```
+
+Akses aplikasi di: `http://localhost:8080`
+
+---
+
+## 🔑 Penggunaan
+
+### Akses Admin
+Setelah import database, login sebagai admin menggunakan akun yang tersedia di file SQL.
+
+| Role | URL |
+|------|-----|
+| **Tamu / User** | `/login` |
+| **Admin** | `/login` → diarahkan ke dasbor admin |
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dilisensikan di bawah [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+Dibuat dengan ❤️ menggunakan **CodeIgniter 4**
+
+🌐 [Live Demo](https://reservasihotel-nugroho.infinityfreeapp.com/)
+
+</div>
+
+---
+---
+
+<div align="center">
+
+# 🏨 ReserHotel
+
+### Web-Based Hotel Reservation System
+
+[![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4.x-EF4223?style=for-the-badge&logo=codeigniter&logoColor=white)](https://codeigniter.com)
+[![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
+🌐 **Live Demo:** [reservasihotel-nugroho.infinityfreeapp.com](https://reservasihotel-nugroho.infinityfreeapp.com/)
+
+</div>
+
+---
+
+## 📋 Table of Contents
+
+- [About The Project](#-about-the-project)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [System Requirements](#-system-requirements)
+- [Installation & Setup](#-installation--setup)
+- [Usage](#-usage)
+- [License](#-license-1)
+
+---
+
+## 🏨 About The Project
+
+**ReserHotel** is a dynamic web application for hotel management and reservation, built using the **CodeIgniter 4** framework. The application allows hotel guests to browse available rooms, make online reservations, and manage their bookings — while administrators can manage all hotel operations from a centralized dashboard.
+
+---
+
+## ✨ Features
+
+### 👤 User (Guest) Features
+- 🔐 Account registration & login
+- 🛏️ Browse available rooms and view room details
+- 📅 Make online room reservations
+- 💳 Process reservation payments
+- 🧾 Print invoice / payment receipt (PDF)
+- 📊 User dashboard — reservation history
+
+### 🛠️ Admin Features
+- 📈 Admin dashboard with data summary
+- 🛏️ Room data management (CRUD)
+- 📋 Guest reservation management
+- 👥 User/guest account management
+- 📄 Reservation reports
+
+### 🌐 General Features
+- 🏠 Informative homepage
+- 🏊 Hotel facilities information page
+- 📞 Contact page
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Description |
+|-----------|------------|
+| **PHP 8.1+** | Server-side programming language |
+| **CodeIgniter 4** | PHP MVC framework |
+| **MySQL** | Database management system |
+| **HTML5 / CSS3** | Page structure & styling |
+| **JavaScript** | Page interactivity |
+| **Composer** | PHP dependency manager |
+
+---
+
+## 📁 Project Structure
+
+```
+reserhotel/
+├── app/
+│   ├── Config/          # Application configuration
+│   ├── Controllers/     # Control logic (Admin, Auth, Kamar, etc.)
+│   ├── Models/          # Database models (Kamar, Reservasi, User, etc.)
+│   ├── Views/           # Page views (UI)
+│   │   ├── admin/       # Admin-specific views
+│   │   └── ...
+│   ├── Filters/         # Authentication middleware
+│   └── Helpers/         # Helper functions
+├── public/              # Entry point & public assets
+├── writable/            # Cache, logs, sessions (auto-generated)
+├── .env.example         # Example environment configuration
+├── composer.json        # PHP dependencies
+└── README.md
+```
+
+---
+
+## ⚙️ System Requirements
+
+- **PHP** version `8.1` or higher
+- **MySQL** version `5.7` or higher
+- **Composer**
+- Required PHP extensions:
+  - `intl`
+  - `mbstring`
+  - `mysqlnd`
+  - `json`
+
+---
+
+## 🚀 Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Nugikku/web-dinamis-reservasi-hotel.git
+cd web-dinamis-reservasi-hotel
+```
+
+### 2. Install Dependencies
+
+```bash
+composer install
+```
+
+### 3. Configure Environment
+
+```bash
+# Copy the example configuration file
+cp .env.example .env
+```
+
+Then edit the `.env` file to match your local configuration:
+
+```env
+CI_ENVIRONMENT = development
+
+app.baseURL = 'http://localhost/reserhotel/public/'
+
+database.default.hostname = localhost
+database.default.database = db_reserhotel
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+```
+
+### 4. Import the Database
+
+Import the SQL file into your MySQL database:
+
+```bash
+mysql -u root -p db_reserhotel < database/db_reserhotel.sql
+```
+
+Or via phpMyAdmin:
+1. Create a new database named `db_reserhotel`
+2. Import the file `database/db_reserhotel.sql`
+
+### 5. Run the Application
+
+```bash
+php spark serve
+```
+
+Access the app at: `http://localhost:8080`
+
+---
+
+## 🔑 Usage
+
+### Admin Access
+After importing the database, log in as admin using the credentials available in the SQL file.
+
+| Role | URL |
+|------|-----|
+| **Guest / User** | `/login` |
+| **Admin** | `/login` → redirected to admin dashboard |
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+Made with ❤️ using **CodeIgniter 4**
+
+🌐 [Live Demo](https://reservasihotel-nugroho.infinityfreeapp.com/)
+
+</div>
