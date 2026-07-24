@@ -126,9 +126,13 @@ _modules/*
 /phpunit*.xml
 
 #-------------------------
-# Database Files
+# Database & SQL Files (SENSITIVE)
+# Berisi data pengguna & password - JANGAN di-push!
 #-------------------------
 /database/
+*.sql
+*.sqlite
+*.db
 
 #-------------------------
 # Archive / Build Files
@@ -136,3 +140,39 @@ _modules/*
 *.zip
 *.tar.gz
 *.rar
+*.7z
+
+#-------------------------
+# Backup Files (SENSITIVE)
+#-------------------------
+*.bak
+*.backup
+*.old
+/backup/
+/backups/
+
+#-------------------------
+# Log & Error Files
+#-------------------------
+*.log
+error_log
+access_log
+
+#-------------------------
+# Upload Files (Data Pengguna)
+#-------------------------
+/public/uploads/
+/public/assets/uploads/
+
+#-------------------------
+# Config Sensitif Tambahan
+#-------------------------
+# File kunci enkripsi
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Config lokal CI4
+/app/Config/Boot/development.php
+/app/Config/Boot/production.php
