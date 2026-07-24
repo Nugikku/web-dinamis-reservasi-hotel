@@ -124,3 +124,15 @@ _modules/*
 
 /results/
 /phpunit*.xml
+
+#-------------------------
+# Database Files
+#-------------------------
+/database/
+
+#-------------------------
+# Archive / Build Files
+#-------------------------
+*.zip
+*.tar.gz
+*.rar
